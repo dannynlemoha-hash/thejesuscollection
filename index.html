@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>The Jesus Collection | Wear the Gospel</title>
+
+  <style>
+    :root {
+      --gold: #d7b45c;
+      --black: #050505;
+      --dark: #111111;
+      --white: #ffffff;
+      --muted: #aaaaaa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1150px, 92%);
+      margin: auto;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(5, 5, 5, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #222;
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: #ddd;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .menu {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* ================= BUTTON ================= */
+
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 30px;
+      background: var(--gold);
+      color: #050505;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px #d7b45c33;
+    }
+
+    .btn.dark {
+      background: white;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero {
+      min-height: 100vh;
+      padding: 140px 0 80px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 60px;
+
+      background:
+        radial-gradient(
+          circle at 80% 30%,
+          #2b2413 0,
+          #050505 42%
+        );
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 12px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(48px, 7vw, 92px);
+      line-height: 0.98;
+      margin-bottom: 24px;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .hero-word {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: #c8c8c8;
+      max-width: 570px;
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-logo img {
+      width: min(430px, 90%);
+      filter: drop-shadow(0 0 45px #d7b45c22);
+    }
+
+    /* ================= GENERAL SECTION ================= */
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-head h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(34px, 5vw, 55px);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* ================= PRODUCTS ================= */
+
+    .products {
+      background: #090909;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: #111;
+      border: 1px solid #262626;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: #6c5728;
+    }
+
+    .card-img {
+      background: white;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: 0.4s;
+    }
+
+    .card:hover .card-img img {
+      transform: scale(1.04);
+    }
+
+    .card-body {
+      padding: 22px;
+    }
+
+    .card-body h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .old {
+      text-decoration: line-through;
+      color: #777;
+    }
+
+    .new {
+      font-size: 24px;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* ================= ABOUT ================= */
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-box {
+      background: #111;
+      border: 1px solid #242424;
+      border-radius: 20px;
+      padding: 34px;
+    }
+
+    .about-box h3 {
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .about-box p {
+      color: #c6c6c6;
+    }
+
+    .values {
+      display: grid;
+      gap: 18px;
+    }
+
+    .value {
+      padding: 22px;
+      border-left: 3px solid var(--gold);
+      background: #0e0e0e;
+    }
+
+    .value h3 {
+      margin-bottom: 6px;
+    }
+
+    .value p {
+      color: #aaa;
+    }
+
+    /* ================= ORDER ================= */
+
+    .order {
+      background: linear-gradient(135deg, #181208, #080808);
+    }
+
+    .order-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    form {
+      background: #111;
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid #292929;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #bbb;
+      margin: 15px 0 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #333;
+      border-radius: 9px;
+      background: #080808;
+      color: white;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .payment {
+      background: #111;
+      padding: 28px;
+      border-radius: 20px;
+      border: 1px solid #292929;
+    }
+
+    .payment h3 {
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .account {
+      background: #080808;
+      padding: 18px;
+      border-radius: 10px;
+      margin: 18px 0;
+    }
+
+    .account strong {
+      display: block;
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+
+    .small {
+      font-size: 13px;
+      color: #999;
+    }
+
+    .notice {
+      font-size: 13px;
+      color: #999;
+      margin-top: 14px;
+    }
+
+    .payment-status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #0c0c0c;
+      border: 1px solid #2d2d2d;
+      color: #ddd;
+      font-size: 14px;
+      display: none;
+    }
+
+    .payment-status strong {
+      color: var(--gold);
+    }
+
+    .receipt-btn {
+      display: none;
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    .upload-box {
+      margin-top: 18px;
+      background: #080808;
+      border: 1px dashed #4b3c1f;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .upload-box input[type="file"] {
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: #ddd;
+    }
+
+    .upload-preview {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .upload-thumb {
+      border: 1px solid #333;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0d0d0d;
+    }
+
+    .upload-thumb img {
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .upload-thumb span {
+      display: block;
+      padding: 8px;
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .gallery-section {
+      background: #090909;
+    }
+
+    .gallery-upload {
+      background: #111;
+      border: 1px solid #292929;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .gallery-upload input[type="file"] {
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: #ddd;
+    }
+
+    .gallery-slide {
+      background: #111;
+      border: 1px solid #262626;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .gallery-slide img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .gallery-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .gallery-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #444;
+      cursor: pointer;
+    }
+
+    .gallery-dot.active {
+      background: var(--gold);
+    }
+<section class="your-section">
+  <div class="container">
+    <img src="assets/my-photo.jpg" alt="My picture">
+  </div>
+</section>
+    /* ================= FOOTER ================= */
+
+    footer {
+      padding: 45px 0;
+      border-top: 1px solid #222;
+      text-align: center;
+    }
+
+    footer img {
+      width: 80px;
+      margin-bottom: 12px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 18px 0;
+      color: var(--gold);
+    }
+
+    .copyright {
+      color: #777;
+      font-size: 13px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 800px) {
+      .nav-links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: #080808;
+        display: none;
+        flex-direction: column;
+        padding: 25px;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .menu {
+        display: block;
+      }
+
+      .hero,
+      .about,
+      .order-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 125px;
+        text-align: center;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav .btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+
+  <header>
+    <div class="container nav">
+
+      <a class="brand" href="#home">
+        <img src="assets/logo.jpg.jpeg" alt="The Jesus Collection Logo">
+        <span>THE JESUS COLLECTION</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">Our Story</a>
+        <a href="#order">Order</a>
+      </nav>
+
+      <a class="btn" href="#shop">
+        Shop Now
+      </a>
+
+      <div class="menu" onclick="toggleMenu()">
+        ☰
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ================= HERO SECTION ================= -->
+
+  <main>
+
+    <section class="hero" id="home">
+
+      <div class="container" style="display: contents;">
+
+        <div>
+
+          <div class="eyebrow">
+            Wear the Gospel
+          </div>
+
+          <h1>
+            Faith is not just
+            <span class="hero-word">spoken.</span>
+            <br>
+            It is worn.
+          </h1>
+
+          <p>
+            The Jesus Collection is a faith-fashion movement created
+            to help believers express their faith boldly and turn
+            everyday clothing into a tool for evangelism.
+          </p>
+
+          <div class="hero-actions">
+
+            <a class="btn" href="#shop">
+              Explore the Collection
+            </a>
+
+            <a class="btn dark" href="#about">
+              Our Mission
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <div class="hero-logo">
+
+          <img
+            src="assets/logo.jpg.jpeg"
+            alt="The Jesus Collection"
+          >
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= SHOP SECTION ================= -->
+
+    <section class="products" id="shop">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <h2>
+            Shop the Collection
+          </h2>
+
+          <p>
+            Regular price: ₦9,000 —
+            Now available for ₦8,000.
+          </p>
+
+        </div>
+
+
+        <div class="product-grid">
+
+
+          <!-- PRODUCT 1 -->
+
+          <div class="card">
+
+            <div class="card-img">
+
+              <img
+                src="assets/my-photo.jpg.jpeg"
+                alt="Christian apparel design photo 1"
+              >
+
+            </div>
+
+            <div class="card-body">
+
+              <h3>
+                Gospel Style 1
+              </h3>
+
+              <p class="small">
+                Inspirational faith fashion.
+              </p>
+
+              <div class="price">
+
+                <span class="old">
+                  ₦9,000
+                </span>
+
+                <span class="new">
+                  ₦8,000
+                </span>
+
+              </div>
+
+              <button
+                class="btn"
+                onclick="selectProduct('God Abeg — Grey')"
+              >
+                Order This
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- PRODUCT 2 -->
+
+          <div class="card">
+
+            <div class="card-img">
+
+              <img
+                src="assets/my-photo.jpg (2).jpeg"
+                alt="Christian apparel design photo 2"
+              >
+
+            </div>
+
+            <div class="card-body">
+
+              <h3>
+                Gospel Style 2
+              </h3>
+
+              <p class="small">
+                Classic message, powerful statement.
+              </p>
+
+              <div class="price">
+
+                <span class="old">
+                  ₦9,000
+                </span>
+
+                <span class="new">
+                  ₦8,000
+                </span>
+
+              </div>
+
+              <button
+                class="btn"
+                onclick="selectProduct('God Abeg — Black')"
+              >
+                Order This
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- PRODUCT 3 -->
+
+          <div class="card">
+
+            <div class="card-img">
+
+              <img
+                src="assets/my-photo.jpg (3).jpeg"
+                alt="Christian apparel design photo 3"
+              >
+
+            </div>
+
+            <div class="card-body">
+
+              <h3>
+                Gospel Style 3
+              </h3>
+
+              <p class="small">
+                Mercy and love in every design.
+              </p>
+
+              <div class="price">
+
+                <span class="old">
+                  ₦9,000
+                </span>
+
+                <span class="new">
+                  ₦8,000
+                </span>
+
+              </div>
+
+              <button
+                class="btn"
+                onclick="selectProduct('RAHAMA — God of Mercy')"
+              >
+                Order This
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- PRODUCT 4 -->
+
+          <div class="card">
+
+            <div class="card-img">
+
+              <img
+                src="assets/my-photo.jpg (4).jpeg"
+                alt="Christian apparel design photo 4"
+              >
+
+            </div>
+
+            <div class="card-body">
+
+              <h3>
+                Gospel Style 3
+              </h3>
+
+              <p class="small">
+                Mercy and bold truth in one design.
+              </p>
+
+              <div class="price">
+
+                <span class="old">
+                  ₦9,000
+                </span>
+
+                <span class="new">
+                  ₦8,000
+                </span>
+
+              </div>
+
+              <button
+                class="btn"
+                onclick="selectProduct('RAHAMA — God of Mercy')"
+              >
+                Order This
+              </button>
+
+            </div>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= GALLERY SECTION ================= -->
+
+    <section class="gallery-section" id="gallery">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <h2>
+            Your Pictures
+          </h2>
+
+          <p>
+            Upload pictures from your device and display them on this page.
+          </p>
+
+        </div>
+
+        <div class="gallery-upload">
+          <input
+            id="galleryInput"
+            type="file"
+            accept="image/*"
+            multiple
+          >
+        </div>
+
+        <div id="galleryStage" class="gallery-slide" style="display: none;"></div>
+        <div id="galleryDots" class="gallery-dots"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT SECTION ================= -->
+
+    <section id="about">
+
+      <div class="container about">
+
+
+        <div class="about-box">
+
+          <div class="eyebrow">
+            About the Movement
+          </div>
+
+          <h3>
+            More than clothing.
+          </h3>
+
+          <p>
+            The Jesus Collection exists to make faith visible
+            in everyday life.
+          </p>
+
+          <br>
+
+          <p>
+            Every piece is designed to spark conversations,
+            communicate the Gospel and remind the wearer that
+            Christianity is not limited to a church building.
+          </p>
+
+          <br>
+
+          <p>
+            <strong>
+              Location:
+            </strong>
+
+            Nationwide and beyond.
+          </p>
+
+        </div>
+
+
+        <div class="values">
+
+
+          <div class="value">
+
+            <h3>
+              Our Mission
+            </h3>
+
+            <p>
+              To empower believers to share the gospel and win souls,
+              expressing their faith through fashion and turning clothing
+              into a tool for evangelism.
+            </p>
+
+          </div>
+
+
+          <div class="value">
+
+            <h3>
+              Our Vision
+            </h3>
+
+            <p>
+              To become a global faith-fashion brand influencing culture
+              and redefining how Christianity is represented in everyday lifestyle.
+            </p>
+
+          </div>
+
+
+          <div class="value">
+
+            <h3>
+              Our Message
+            </h3>
+
+            <p>
+              Wear the Gospel.
+              Start conversations.
+              Represent Christ.
+            </p>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= ORDER SECTION ================= -->
+
+    <section class="order" id="order">
+
+      <div class="container order-wrap">
+
+
+        <div>
+
+          <div class="eyebrow">
+            Ready to Represent?
+          </div>
+
+          <h2
+            style="
+              font-family: Georgia, serif;
+              font-size: clamp(38px, 5vw, 60px);
+              line-height: 1.05;
+              margin-bottom: 18px;
+            "
+          >
+            Order your piece today.
+          </h2>
+
+          <p style="color: #bbb;">
+
+            Complete the form and send your order directly
+            to us on WhatsApp or email
+            <a href="mailto:thejesuscollectionco@gmail.com">thejesuscollectionco@gmail.com</a>.
+
+          </p>
+
+          <p class="notice">
+
+            Nationwide delivery and beyond.
+
+          </p>
+
+        </div>
+
+
+        <!-- ORDER FORM -->
+
+        <form id="orderForm">
+
+          <label>
+            Full Name
+          </label>
+
+          <input
+            id="name"
+            required
+            placeholder="Your full name"
+          >
+
+
+          <label>
+            Email Address
+          </label>
+
+          <input
+            id="email"
+            type="email"
+            required
+            placeholder="thejesuscollectionco@gmail.com"
+          >
+
+          <label>
+            Phone Number
+          </label>
+
+          <input
+            id="phone"
+            required
+            placeholder="0800 000 0000"
+          >
+
+
+          <label>
+            Select Shirt
+          </label>
+
+          <select id="product" required>
+
+            <option value="">
+              Choose a product
+            </option>
+
+            <option>
+              God Abeg — Grey
+            </option>
+
+            <option>
+              God Abeg — Black
+            </option>
+
+            <option>
+              RAHAMA — God of Mercy
+            </option>
+
+            <option>
+              My God Is Merciful
+            </option>
+
+            <option>
+              Jesus or Nothing
+            </option>
+
+          </select>
+
+
+          <label>
+            Size
+          </label>
+
+          <select id="size" required>
+
+            <option value="">
+              Choose size
+            </option>
+
+            <option>
+              S
+            </option>
+
+            <option>
+              M
+            </option>
+
+            <option>
+              L
+            </option>
+
+            <option>
+              XL
+            </option>
+
+            <option>
+              XXL
+            </option>
+
+          </select>
+
+          <label>
+            Color
+          </label>
+
+          <select id="color" required>
+
+            <option value="">
+              Choose color
+            </option>
+
+            <option>
+              Black
+            </option>
+
+            <option>
+              White
+            </option>
+
+            <option>
+              Grey
+            </option>
+
+            <option>
+              Navy
+            </option>
+
+            <option>
+              Burgundy
+            </option>
+
+          </select>
+
+          <label>
+            Payment Method
+          </label>
+
+          <select id="paymentMethod" required>
+            <option value="">
+              Choose payment method
+            </option>
+            <option value="Bank Transfer">
+              Bank Transfer
+            </option>
+          </select>
+
+          <label>
+            Delivery Address
+          </label>
+
+          <textarea
+            id="address"
+            required
+            placeholder="Enter your delivery address"
+          ></textarea>
+
+          <div class="upload-box">
+            <label for="photos" style="margin: 0 0 8px; display: block;">
+              Upload photos (optional)
+            </label>
+
+            <input
+              id="photos"
+              type="file"
+              accept="image/*"
+              multiple
+            >
+
+            <div id="photoPreview" class="upload-preview"></div>
+          </div>
+
+          <button
+            class="btn"
+            style="width: 100%; margin-top: 18px;"
+            type="submit"
+          >
+
+            Pay Now
+
+          </button>
+
+          <div id="paymentStatus" class="payment-status"></div>
+
+          <button
+            id="receiptButton"
+            class="btn dark receipt-btn"
+            type="button"
+            onclick="sendReceiptToWhatsApp()"
+          >
+            Send Receipt to WhatsApp
+          </button>
+
+        </form>
+
+
+        <!-- PAYMENT INFORMATION -->
+
+        <div class="payment">
+
+          <h3>
+            Payment Details
+          </h3>
+
+          <p>
+            Pay directly using bank transfer to the account below.
+          </p>
+
+          <div class="account">
+
+            <strong>
+              Bank Transfer
+            </strong>
+
+            <b>
+              4316354875
+            </b>
+
+            <br>
+
+            <span class="small">
+              Zenith Bank • Onuoha Chizuruoke Godswill
+            </span>
+
+          </div>
+
+          <p class="small">
+
+            Price:
+            <strong style="color: var(--gold);">
+              ₦8,000 per shirt
+            </strong>
+
+          </p>
+
+          <p class="small">
+
+            After payment, send your receipt to WhatsApp
+            so we can confirm your order.
+
+          </p>
+
+        </div>
+
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    <div class="container">
+
+      <img
+        src="assets/logo.jpg.jpeg"
+        alt="The Jesus Collection Logo"
+      >
+
+      <p>
+        Wear the Gospel.
+      </p>
+
+
+      <div class="socials">
+
+        <a
+          href="https://www.instagram.com/_thejesuscollection"
+          target="_blank"
+        >
+          Instagram
+        </a>
+
+        <a
+          href="https://www.tiktok.com/@thejesuscollection"
+          target="_blank"
+        >
+          TikTok
+        </a>
+
+        <a
+          href="https://wa.me/2348080656660"
+          target="_blank"
+        >
+          WhatsApp
+        </a>
+
+      </div>
+
+
+      <p class="copyright">
+
+        © 2026 The Jesus Collection.
+        Nationwide and beyond.
+
+      </p>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script>
+
+    function toggleMenu() {
+
+      document
+        .getElementById("navLinks")
+        .classList
+        .toggle("show");
+
+    }
+
+
+    function selectProduct(product) {
+
+      document
+        .getElementById("product")
+        .value = product;
+
+      document
+        .getElementById("order")
+        .scrollIntoView({
+          behavior: "smooth"
+        });
+
+    }
+
+
+    const photoInput = document.getElementById("photos");
+    const photoPreview = document.getElementById("photoPreview");
+    let selectedPhotos = [];
+
+
+    photoInput.addEventListener("change", function (event) {
+
+      const files = Array.from(event.target.files).slice(0, 4);
+      selectedPhotos = [];
+      photoPreview.innerHTML = "";
+
+      files.forEach(function (file) {
+
+        if (!file.type.startsWith("image/")) {
+          return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function () {
+
+          selectedPhotos.push({
+            name: file.name,
+            dataUrl: reader.result
+          });
+
+          const thumb = document.createElement("div");
+          thumb.className = "upload-thumb";
+          thumb.innerHTML = `
+            <img src="${reader.result}" alt="${file.name}">
+            <span>${file.name}</span>
+          `;
+
+          photoPreview.appendChild(thumb);
+
+        };
+
+        reader.readAsDataURL(file);
+
+      });
+
+    });
+
+
+    const galleryInput = document.getElementById("galleryInput");
+    const galleryStage = document.getElementById("galleryStage");
+    const galleryDots = document.getElementById("galleryDots");
+    let galleryImages = [];
+    let galleryIndex = 0;
+    let galleryTimer = null;
+
+    function renderGallery() {
+
+      if (!galleryStage || galleryImages.length === 0) {
+        galleryStage.style.display = "none";
+        galleryDots.innerHTML = "";
+        return;
+      }
+
+      galleryStage.style.display = "block";
+      galleryStage.innerHTML = `
+        <img src="${galleryImages[galleryIndex].dataUrl}" alt="${galleryImages[galleryIndex].name}">
+        <div class="gallery-caption">${galleryImages[galleryIndex].name}</div>
+      `;
+
+      galleryDots.innerHTML = "";
+      galleryImages.forEach(function (image, index) {
+
+        const dot = document.createElement("button");
+        dot.className = "gallery-dot" + (index === galleryIndex ? " active" : "");
+        dot.type = "button";
+        dot.setAttribute("aria-label", "Show image " + (index + 1));
+        dot.onclick = function () {
+          galleryIndex = index;
+          renderGallery();
+        };
+        galleryDots.appendChild(dot);
+
+      });
+
+    }
+
+    function startGallerySlideShow() {
+
+      if (galleryTimer) {
+        clearInterval(galleryTimer);
+      }
+
+      galleryTimer = setInterval(function () {
+
+        if (galleryImages.length > 0) {
+          galleryIndex = (galleryIndex + 1) % galleryImages.length;
+          renderGallery();
+        }
+
+      }, 4000);
+
+    }
+
+    if (galleryInput && galleryStage && galleryDots) {
+
+      galleryInput.addEventListener("change", function (event) {
+
+        const files = Array.from(event.target.files);
+        galleryImages = [];
+        galleryIndex = 0;
+
+        files.forEach(function (file) {
+
+          if (!file.type.startsWith("image/")) {
+            return;
+          }
+
+          const reader = new FileReader();
+
+          reader.onload = function () {
+
+            galleryImages.push({
+              name: file.name,
+              dataUrl: reader.result
+            });
+
+            renderGallery();
+            startGallerySlideShow();
+
+          };
+
+          reader.readAsDataURL(file);
+
+        });
+
+      });
+
+    }
+
+
+    const paymentMethodField = document.getElementById("paymentMethod");
+    const orderForm = document.getElementById("orderForm");
+    const paymentStatus = document.getElementById("paymentStatus");
+    const receiptButton = document.getElementById("receiptButton");
+    let paymentCompleted = false;
+
+    function sendReceiptToWhatsApp() {
+
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const product = document.getElementById("product").value;
+      const size = document.getElementById("size").value;
+      const address = document.getElementById("address").value;
+
+      const color = document.getElementById("color").value;
+      const receiptMessage =
+        `Hello The Jesus Collection! I have paid for my order.
+
+Name: ${name}
+Phone: ${phone}
+Product: ${product}
+Size: ${size}
+Color: ${color}
+Address: ${address}
+
+Please find my payment receipt attached.`;
+
+      const whatsappURL = `https://wa.me/2348080656660?text=${encodeURIComponent(receiptMessage)}`;
+      window.open(whatsappURL, "_blank");
+
+    }
+
+
+    orderForm.addEventListener("submit", function (e) {
+
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const phone = document.getElementById("phone").value;
+      const product = document.getElementById("product").value;
+      const size = document.getElementById("size").value;
+      const color = document.getElementById("color").value;
+      const paymentMethod = document.getElementById("paymentMethod").value;
+      const address = document.getElementById("address").value;
+
+      if (!paymentMethod) {
+        paymentStatus.style.display = "block";
+        paymentStatus.innerHTML = "<strong>Please choose a payment method.</strong> Select Bank Transfer.";
+        return;
+      }
+
+      paymentStatus.style.display = "block";
+      paymentStatus.innerHTML = "<strong>Payment instructions ready.</strong> Please transfer to the bank account above, then send your receipt on WhatsApp.";
+      paymentCompleted = true;
+      receiptButton.style.display = "inline-block";
+
+    });
+
+  </script>
+
+</body>
+</html>
